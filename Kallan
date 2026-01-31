@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Important Question 💖</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffe6ee;
+      text-align: center;
+      padding-top: 80px;
+    }
+    h1 {
+      color: #d6336c;
+    }
+    button {
+      font-size: 18px;
+      padding: 12px 24px;
+      margin: 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+    #no {
+      background-color: #adb5bd;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="question">Will you be my Valentine? 💘</h1>
+
+  <button id="yes" onclick="yesClicked()">Yes 💕</button>
+  <button id="no" onclick="noClicked()">No 🙄</button>
+
+  <script>
+    let noCount = 0;
+
+    const messages = [
+      "Are you sure? 🥺",
+      "Like… REALLY sure? 😐",
+      "What if I bring snacks? 🍫",
+      "I’ll be very sad. Extremely sad. 😭",
+      "This button is starting to feel illegal.",
+      "Okay now you’re just playing hard to get.",
+      "The 'Yes' button is right there 👀",
+      "Fine. I’m not asking anymore.",
+      "Just kidding. Will you be my Valentine? 💖"
+    ];
+
+    function noClicked() {
+      noCount++;
+      document.getElementById("question").innerText =
+        messages[Math.min(noCount, messages.length - 1)];
+
+      const noButton = document.getElementById("no");
+
+      // Make the No button run away after a few clicks
+      if (noCount >= 3) {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noButton.style.left = x + "px";
+        noButton.style.top = y + "px";
+      }
+    }
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <h1>YAY!!! 💕🥰</h1>
+        <p style="font-size:22px;">Best decision you’ve made all day 😌</p>
+        <p style="font-size:18px;">Happy Valentine’s Day 💘</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
